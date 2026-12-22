@@ -9,6 +9,8 @@ https://github.com/user-attachments/assets/ffc8044a-b8ae-462b-90fd-bd57496cab01
 
 以 **苹方 UI（PingFang UI）** 可变字体为底本，拉丁/希腊/西里尔文使用 **SF Pro**，并补充 **MiSans** 的 9 种文字、Source Han Sans 等来源汉字，以及 v1.2.0 按真实使用频率补入的韩文、扩展区汉字、多种印度与少数民族文字和数学字母的个人合并字体。一个文件、两个可变轴（字重 100–900、字宽 80–120），字形数达到 TrueType 上限 65,535。
 
+v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**（与 v1.2.0 相同）、大陆字形的 **PingFang SF SC**，以及尽量改用苹果自带字体的 **PingFang SF Apple** 与 **PingFang SF Apple SC**，四者可同时安装，区别见 [版本区别](#版本区别)。
+
 > ⚠️ **仅供个人、非商业的学习研究使用。** 本仓库不提供任何开源许可，各组成字体版权归原权利人所有。详见文末 [许可与免责声明](#许可与免责声明) 和 [NOTICE.md](NOTICE.md)。
 
 ## 特性
@@ -25,7 +27,7 @@ https://github.com/user-attachments/assets/ffc8044a-b8ae-462b-90fd-bd57496cab01
 - **思源黑体来源的假名、符号与补充汉字也可变字重**（v1.2.0 起，759 个码位，原为静态）。
 - **v1.2.0 精简**：删除 8,329 个 SF Symbols 私用区字符（U+100000–1042F5，Windows 等平台无法正常使用，且受 SF Symbols 许可限制）；65 个默认以 emoji 呈现的字符（⌚☕⚽🆗🈯 等）不再映射，交给系统彩色 emoji 字体；新增 ⃀ U+20C0（吉尔吉斯索姆）与 ⃁ U+20C1（沙特里亚尔，取自 SF Pro），以及变体选择符、双向隔离符、标签字符、韩文填充符等 371 个默认可忽略字符的零宽字形（GDI 中不再显示方框）。
 - **v1.2.0 补满 65,535 个字形**：按维基百科语料（中文 / 韩文 / 英文 / 粤语 / 文言）中缺字出现的页面频率排序，逐项补入 11,524 个码位：韩文 3,394（全部 2,350 个 KS X 1001 音节 + 语料中出现过的非 KS 音节与兼容字母，Pretendard，可变字重）、扩展 B–J 汉字 4,371（Plangothic）、孟加拉 / 泰米尔 / 马拉雅拉姆 / 卡纳达 / 奥里亚文（Apple SF India，可变，完整 GSUB/GPOS）、亚美尼亚（SF Armenian）、格鲁吉亚（SF Georgian）、埃塞俄比亚（Apple Kefa）、僧伽罗 / 塔安那 / 叙利亚 / 巽他 / 傈僳 / 新傣仂 / 缅甸文扩展（Noto，可变）、蒙古 / 提非纳 / 科普特 / 傣哪文（Noto）、740 个数学字母数字符号（New York / SF Pro / SF Mono / STIX Two）、148 个阿拉伯文新增字母（SF Arabic，3 个取自 Noto Sans Arabic）以及拉丁 / 西里尔扩展与符号。每个新增字形都对应一个在语料中出现过的字符，没有凑数。
-- 中英文名均可识别：`PingFang SF` / `苹方SF` / `蘋方SF`，不与系统自带苹方冲突。
+- 中英文名均可识别：`PingFang SF` / `苹方SF` / `蘋方SF`（另有 SC / Apple / Apple SC 三个版本，名称见下载表），不与系统自带苹方冲突。
 
 ### 字重
 
@@ -45,14 +47,27 @@ https://github.com/user-attachments/assets/ffc8044a-b8ae-462b-90fd-bd57496cab01
 
 ## 下载
 
-当前版本 **v1.2.0**：[直接下载 `PingFang-SF-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.0/PingFang-SF-Medium.ttf)（约 64 MB，与仓库中的 `PingFang-SF Medium.ttf` 相同），或到 [Releases](https://github.com/Juwan-Hwang/PingFang-SF/releases/latest) 查看说明与 SHA-256。
+当前版本 **v1.2.1**，四个文件（每个约 62–64 MB，与仓库根目录的同名 TTF 相同），也可到 [Releases](https://github.com/Juwan-Hwang/PingFang-SF/releases/latest) 查看说明与 SHA-256：
+
+| 文件 | 字体名 | 汉字写法 | 其他文字 |
+|---|---|---|---|
+| [`PingFang-SF-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-Medium.ttf) | PingFang SF / 苹方SF / 蘋方SF | 台湾（繁体底本） | 现有来源（MiSans、Pretendard 等） |
+| [`PingFang-SF-SC-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-SC-Medium.ttf) | PingFang SF SC / 苹方SF-简 / 蘋方SF-簡 | 大陆 | 同上 |
+| [`PingFang-SF-Apple-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-Apple-Medium.ttf) | PingFang SF Apple / 苹方SF Apple | 台湾 | 苹果自带字体优先 |
+| [`PingFang-SF-Apple-SC-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-Apple-SC-Medium.ttf) | PingFang SF Apple SC / 苹方SF Apple-简 | 大陆 | 苹果自带字体优先 |
+
+### 版本区别
+
+- **SC（大陆字形）**：苹方 UI 的简体与繁体共用同一套字形，只是 9,383 个码位指向不同写法（骨、角、真、着、青、黄、说、吃……）。SC 版把其中 9,373 个仍使用苹方繁体字形的汉字换成苹方 UI SC 自己的写法，同样随字重与字宽可变。这些字不再保留台湾 / 香港 / 日本的 `locl` 地区写法（字形槽位不够），因此 SC 版适合简体中文环境，繁体文本请用不带 SC 的版本。
+- **Apple（苹果字体优先）**：凡 macOS 27.2.1 自带该文字字体的，改用苹果的字形：阿拉伯文（SF Arabic）、天城 / 古吉拉特 / 古尔穆基 / 孟加拉 / 卡纳达 / 马拉雅拉姆 / 奥里亚 / 泰米尔文（SF India）、泰文（Thonburi UI）、高棉文（Khmer Sangam MN）、老挝文（Lao Sangam MN）、缅甸文（macOS 所带 Noto Sans Myanmar）、亚美尼亚 / 格鲁吉亚文（SF Armenian / SF Georgian）、韩文（Apple SD Gothic Neo）、思源黑体来源的假名与符号（冬青黑体 Hiragino Sans W4）。苹果字体没有的码位仍用原来源（阿拉伯文 107 个、老挝文 17 个、韩文 59 个、假名 / 符号 251 个）。藏文（Kailasa）和僧伽罗文（Sinhala Sangam MN）只靠 macOS 私有的 AAT 排版表，在 Windows / Linux 上会排错，因此保留原来源。
+- **Apple 版的代价**：苹果字形比原来源多约 790 个字形，为留在 65,535 以内删去了 v1.2.0 补字里排名最低的部分：255 个数学字母数字符号、科普特文（123）、新傣仂文（83）、巽他文（72）、4 个变体假名与符号，以及 244 个最罕见的扩展 B 汉字（Apple SC 版再多删 27 个），共 781 个码位（Apple SC 版 808 个）。高棉、老挝、缅甸、韩文与上述假名 / 符号在苹果那里是静态字体，所以在 Apple 版中不随字重 / 字宽变化。缅甸文按苹果原样收录，其上下伸出比苹方的行框高，行距设得较紧时会与上下行相碰，这与苹果自己的字体文件在同样行距下的表现一致。
 
 ### 校验来源
 
 每个 Release 的字体都由 GitHub Actions 生成来源认证（artifact attestation），版本标签由作者用硬件密钥签名。下载后可用 GitHub CLI 验证文件确实来自本仓库：
 
 ```bash
-gh attestation verify PingFang-SF-Medium.ttf -R Juwan-Hwang/PingFang-SF
+gh attestation verify PingFang-SF-Medium.ttf -R Juwan-Hwang/PingFang-SF   # 其余三个文件同理
 ```
 
 字体本身还带有 OpenType 数字签名（DSIG 表，Authenticode / PKCS#7，SHA-1 摘要 + DigiCert 时间戳），由作者的 YubiKey 硬件密钥签署。签名证书为自签证书，公钥见 [`signing/PingFang-SF-signing-cert.cer`](signing/PingFang-SF-signing-cert.cer)：
@@ -153,7 +168,8 @@ v1.2.0 起不再收录的韩文音节只出现在维基百科的“音节表”�
 | 来源 | 用途 |
 |---|---|
 | **PingFang UI TC**（底本，可变 wght+wdth，`21.4d1e1`） | 繁体字形、可变框架、GSUB（vert / locl / 全半角） |
-| **PingFang UI HK / SC** | 补充香港字 +1,008、简体字 +3,560；中文标点使用 SC 字形 |
+| **PingFang UI HK / SC** | 补充香港字 +1,008、简体字 +3,560；中文标点使用 SC 字形；v1.2.1 SC 版的 9,373 个大陆写法汉字 |
+| **macOS 27.2.1 自带字体**（SF Arabic / SF India / Thonburi UI / Khmer Sangam MN / Lao Sangam MN / Noto Sans Myanmar / SF Armenian / SF Georgian / Apple SD Gothic Neo / Hiragino Sans W4） | v1.2.1 Apple 版：对应文字改用苹果字形 |
 | **SF Pro**（可变） | 拉丁（含 ASCII）、希腊、西里尔等；字距（kern）与拉丁特性 |
 | **MiSans** Arabic / Devanagari / Gujarati / Gurmukhi / Khmer / Lao / Myanmar / Thai / Tibetan（可变） | 9 种文字的字形与全部排版规则 |
 | **思源黑体 Source Han Sans 2.005 可变字体**（`Variable/TTF/SourceHanSans-VF.ttf`） | v1.2.0 起：759 个码位（假名、注音扩展、汉文训读、CJK 符号、带圈/方块 CJK 字、部分扩展 B–H 汉字），可变字重；写法沿用原有的日本（默认）字形，但繁体（ZHT）写法不同的 7 个（⁇ ⁈ ⁉ ㍿ 🈻 𣟱 𨓜）改用 ZHT 写法 |
@@ -197,7 +213,8 @@ build/build.sh                # 生成 "PingFang-SF Medium.ttf" 并运行全部�
    - 由 gvar 重建 HVAR，再用 fontTools subsetter（全部脚本与特性、GSUB 闭包、组件闭包）清除所有无法到达的字形，包括 v1.0 遗留、无任何查找表引用的约 1,270 个阿拉伯文字形；
    - 统计写入 `build_work/step8_report.json`。
 8. `step9_fill.py`（v1.2.0）：`gen_fill_specs.py` 把按频率排名的补字计划 `data/fillplan.json` 拆成每个源字体一个“部件”（`data/fill_sources.json`；`data/fill_trim.json` 记录为恰好凑满 65,535 而去掉的最低排名逐字项）。`fill_parts.py` 把每个部件子集化（含 GSUB 闭包），缩放到 UPEM 1000，可变来源在 wght 100/500/900 对应的源字重实例化后在目标归一化坐标上重建为可变字体（Apple SF 系列沿用 SF Pro 的字重对应，opsz 17；CFF2 的 SF India 三个母版联合转换为兼容的二次曲线），静态来源保持静态。`step9_fill.py` 把部件追加为新字形（轮廓、gvar、前进宽度、lsb = xMin、vmtx = 1000 / VORG − yMax），只为尚未映射的码位加 cmap，有排版规则的文字把部件的 GSUB/GPOS/GDEF 挂在该文字自己的脚本标签下；字体原有排版表作为第一个来源原样保留（含 FeatureVariations）。为使 (3,1) 格式 4 cmap 不超过 64 KB（原已 64,982 字节），按“首个映射码位”的顺序重新编号字形（字形名与所有表的内容不变），格式 4 降到约 24 KB。最后由 gvar 重建 HVAR、重算全局度量（head.yMin/yMax 仍固定为 −232/902）。
-9. 校验：`ots-sanitize`、`validate_font.py`（fontTools 完整读写往返、gvar glyphCount、wght=100/900 静态实例化）、`validate_shaping.py`（HarfBuzz 与各源字体逐字形比对，见下）；`compare_shaping.py OLD NEW` 可对新旧两版逐字形比较轮廓、前进宽度与偏移（不依赖字形 ID）。
+9. `build_v121.sh`（v1.2.1）：在 v1.2.0 字体上生成另外三个版本。`step10_apple.py` 对每种文字取苹果字体也有的码位，先取消映射并清除不再可达的字形，再用 step 9 的方式把苹果字体做成部件追加（可变的苹果字体在本字体的字重坐标上重建，静态的取与苹方 Medium 粗细相当的一款），排版规则挂在该文字的脚本标签下；为留在 65,535 以内按 `data/apple_trim.json` 去掉最低排名的补字。苹果字体源文件的 SHA-256 见 `data/apple_sources.sha256`。`step11_sc.py` 把仍使用苹方 UI TC 字形的 9,373 个码位换成同一 TTC 中 SC 字体指向的字形（轮廓、gvar、前进宽度原样复制，已有的相同字形直接复用），清除不再可达的繁体字形，超出时从扩展 B 补字末尾删字，并改为独立的字体族名。
+10. 校验：`ots-sanitize`、`validate_font.py`（fontTools 完整读写往返、gvar glyphCount、wght=100/900 静态实例化）、`validate_shaping.py`（HarfBuzz 与各源字体逐字形比对，见下）；`compare_shaping.py OLD NEW` 可对新旧两版逐字形比较轮廓、前进宽度与偏移（不依赖字形 ID）。
 
 `validate_fill.py`（v1.2.0）检查字形数恰为 65,535、U+F8FF 与 118 个 BMP 私用区映射保留、计划内码位全部映射到非空字形，并用 HarfBuzz 在 wght 100/500/900 下逐簇比对 30 个新增部件的样例在合并字体与部件字体中的轮廓、前进宽度与偏移。
 
@@ -229,7 +246,7 @@ build/build.sh                # 生成 "PingFang-SF Medium.ttf" 并运行全部�
 - **思源黑体部分**：默认字重（500）下这 759 个字比 v1.1.1 略粗（v1.1.1 实际是思源约 Regular，现与苹方 Medium 的笔画粗细一致）；wght 100 由思源母版差值向外延伸约 6% 得到，因为思源最细的 ExtraLight 仍比苹方 Ultralight 粗。
 - **MiSans 文字**只随字重变化，不随字宽变化；MiSans 最粗只有 700（Heavy），所以 800–900 与 700 差别很小；MiSans 最细 150 对应 100。
 - **拉丁字重对应**沿用苹方 UI 内置拉丁的关系（wght 100 ↔ SF Pro 236，500 ↔ 540，900 ↔ 1000），因此 Ultralight 的拉丁比 SF Pro 自己的 Ultralight 粗；拉丁使用 SF Pro 的 Text 光学尺寸（opsz 17），字距也取自该尺寸。默认字重下 ASCII 与 v1.0 的差异 ≤ 1 个单位（实例化取整）。
-- **底本是繁体（TC）**：简体中文（zh-Hans）文本里同一码位的地区字形仍是繁体/台湾写法（苹方 UI 的 `locl` 只提供 ZHT/ZHH/JAN/ZHTM，没有 ZHS 分支）；标点使用 SC 字形，zh-Hant 下自动换成居中的 TC 标点。
+- **底本是繁体（TC）**：PingFang SF 与 PingFang SF Apple 在简体中文（zh-Hans）文本里同一码位的地区字形仍是繁体/台湾写法（需要大陆写法请用 SC 版）（苹方 UI 的 `locl` 只提供 ZHT/ZHH/JAN/ZHTM，没有 ZHS 分支）；标点使用 SC 字形，zh-Hant 下自动换成居中的 TC 标点。
 - **竖排**：`… — ～ ー` 等在源字体中也没有竖排字形，依赖排版引擎旋转；中文没有 `vpal` / `palt` 标点挤压（源字体也没有 GPOS）。
 - **字形槽位已用满（65,535）**：再补字只能先删字。CJK 扩展 B 及以后仍只覆盖语料中出现过的字（v1.2.0 起 U+20000 𠀀 已收录）；泰卢固文（排名第一的未收录项，需 873 个字形）、爪哇文、N’Ko、加拿大原住民音节、切罗基文、彝文、女书等未收录；韩文只收常用与语料中出现的音节（3,394 个），古韩文字母未收录。
 - **v1.2.0 新增部分**：扩展区汉字（Plangothic）、蒙古文、提非纳文、科普特文、傣哪文、符号与 STIX 数学字母是静态的，不随字重变化；傈僳、新傣仂、巽他文的源字体只有 400–700，埃塞俄比亚文 300–800，超出部分保持端点字重；新增文字都不随字宽变化。新增阿拉伯字母与缅甸文扩展字母来自不同来源，它们与原 MiSans 字形之间没有标记定位（单独使用正常）。缺字自 v1.1.1 起显示为 `.notdef` 方框（或由系统回退字体显示），不再是空白。
@@ -237,6 +254,13 @@ build/build.sh                # 生成 "PingFang-SF Medium.ttf" 并运行全部�
 - 文件较大（约 64 MB），不适合直接作为网页字体。
 
 ## 更新日志
+
+### v1.2.1（2026-12-22）
+
+- 新增三个可与原版同时安装的版本：**PingFang SF SC**（大陆字形，回应 [#1](https://github.com/Juwan-Hwang/PingFang-SF/issues/1)）、**PingFang SF Apple**（苹果自带字体优先）、**PingFang SF Apple SC**。区别见 [版本区别](#版本区别)。
+- **PingFang SF**（繁体底本）与 v1.2.0 完全相同（同一文件、同一签名），只是随本版一起发布。
+- SC 版：65,319 个字形、56,497 个码位（与原版相同，无删字）；Apple 版：65,535 个字形、55,716 个码位；Apple SC 版：65,535 个字形、55,689 个码位。字体版本号 1.201，三个新文件均由作者的 YubiKey 签署 DSIG，证书与 v1.2.0 相同。
+- 构建流程新增 `build_v121.sh`、`step10_apple.py`、`step11_sc.py`、`data/apple_trim.json`、`data/apple_sources.sha256`；`fill_parts.py` 支持只保留指定的 GSUB 特性（假名的 `vert` / `vrt2`）以及缩放 / 垂直平移选项。
 
 ### v1.2.0（2026-10-18）
 

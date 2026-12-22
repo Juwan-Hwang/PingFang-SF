@@ -1,0 +1,5 @@
+{
+ "_note": "v1.3.0: Apple parts add more glyphs than the replaced sources freed, so the lowest-ranked v1.2 fill tranches (data/fillplan.json) are removed. drop_ranks are removed whole; trim_tail removes the last N (lowest-frequency) code points of that tranche.",
+ "drop_ranks": [84, 83, 78, 77, 75, 72, 71],
+ "trim_tail": {"70": 201}
+}

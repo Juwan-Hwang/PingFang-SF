@@ -67,9 +67,9 @@ def src_loc(font, spec, w):
     return loc
 
 
-def do_subset(f, unicodes, keep_layout, scripts):
+def do_subset(f, unicodes, keep_layout, scripts, features=None):
     opts = subset.Options()
-    opts.layout_features = ['*'] if keep_layout else []
+    opts.layout_features = (features or ['*']) if keep_layout else []
     opts.layout_scripts = scripts if (keep_layout and scripts) else ['*']
     opts.name_IDs = ['*']; opts.name_languages = ['*']
     opts.glyph_names = True; opts.notdef_outline = True; opts.hinting = False
@@ -203,6 +203,25 @@ def scale(f, factor):
     f['head'].unitsPerEm = 1000
 
 
+def yshift(f, dy):
+    """Move every outline up by dy units. Only simple glyphs move: composites follow their
+    components. Mark attachment is unchanged because base and mark move together."""
+    if not dy:
+        return
+    glyf = f['glyf']
+    for g in glyf.glyphs.values():
+        g.expand(glyf)
+    for name in f.getGlyphOrder():
+        g = glyf[name]
+        if g.numberOfContours > 0:
+            g.coordinates.translate((0, dy))
+            g.recalcBounds(glyf)
+    for name in f.getGlyphOrder():
+        g = glyf[name]
+        if g.isComposite():
+            g.recalcBounds(glyf)
+
+
 def build_part(spec, outdir):
     pid = spec['id']
     path = os.path.join(SRC_ROOT, spec['src'])
@@ -220,14 +239,14 @@ def build_part(spec, outdir):
         pre_ms = [instancer.instantiateVariableFont(f, src_loc(f, spec, w), inplace=False, updateFontNames=False)
                   for w in TARGET_W]
         for m in pre_ms:
-            do_subset(m, cps, keep_layout, spec.get('scripts') or [])
+            do_subset(m, cps, keep_layout, spec.get('scripts') or [], spec.get('features'))
             if cpmap:
                 apply_cpmap(m, cpmap)
             assert m.getGlyphOrder() == pre_ms[0].getGlyphOrder()
         vf_gsets = [f.getGlyphSet(location=src_loc(f, spec, w), normalized=False) for w in TARGET_W]
         f = pre_ms[0]
     else:
-        do_subset(f, cps, keep_layout, spec.get('scripts') or [])
+        do_subset(f, cps, keep_layout, spec.get('scripts') or [], spec.get('features'))
         if cpmap:
             apply_cpmap(f, cpmap)
     have = set(f.getBestCmap())
@@ -247,6 +266,7 @@ def build_part(spec, outdir):
         if is_cff:
             cff_to_glyf([f])
         scale(f, sc)
+        yshift(f, int(spec.get('yshift', 0)))
         for t in ('fvar', 'gvar', 'HVAR', 'avar', 'cvar', 'STAT'):
             if t in f:
                 del f[t]

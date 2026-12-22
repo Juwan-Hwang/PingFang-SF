@@ -1,4 +1,4 @@
-name: Attest release font
+name: Attest release fonts
 on:
   release:
     types: [published]
@@ -21,13 +21,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.TAG }}
-      - name: Prepare font and checksum
+      - name: Prepare fonts and checksums
         run: |
-          cp "PingFang-SF Medium.ttf" PingFang-SF-Medium.ttf
-          sha256sum PingFang-SF-Medium.ttf > SHA256SUMS
+          mkdir out
+          # repo file name -> release asset name (files that do not exist at this tag are skipped)
+          for pair in "PingFang-SF Medium.ttf|PingFang-SF-Medium.ttf" \
+                      "PingFang-SF SC Medium.ttf|PingFang-SF-SC-Medium.ttf" \
+                      "PingFang-SF Apple Medium.ttf|PingFang-SF-Apple-Medium.ttf" \
+                      "PingFang-SF Apple SC Medium.ttf|PingFang-SF-Apple-SC-Medium.ttf"; do
+            src="${pair%%|*}"; dst="${pair##*|}"
+            [ -f "$src" ] && cp "$src" "out/$dst"
+          done
+          cd out && sha256sum *.ttf > ../SHA256SUMS && cd ..
           cat SHA256SUMS
       - uses: actions/attest-build-provenance@v2
         with:
-          subject-path: PingFang-SF-Medium.ttf
-      - name: Upload checksum to release
+          subject-path: out/*.ttf
+      - name: Upload checksums to release
         run: gh release upload "$TAG" SHA256SUMS --clobber -R "$GITHUB_REPOSITORY"
