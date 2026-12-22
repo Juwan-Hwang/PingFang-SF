@@ -137,40 +137,7 @@ body {
 
 ## 字符覆盖
 
-由 `build/coverage_stats.py` 统计（v1.2.0）：
-
-| 分类 | 码位数 |
-|---|--:|
-| 基本拉丁 / 拉丁扩展 / IPA / 组合符号 | 1442 |
-| 希腊文 | 368 |
-| 西里尔文 | 433 |
-| 阿拉伯文（含表现形式） | 581 |
-| 天城文 | 128 |
-| 古尔穆基文 | 78 |
-| 古吉拉特文 | 85 |
-| 泰文 | 87 |
-| 老挝文 | 82 |
-| 藏文 | 211 |
-| 缅甸文 | 223 |
-| 高棉文 | 142 |
-| 韩文（音节 / 兼容字母 / 带圈与括号韩文） | 3477 |
-| 孟加拉 / 泰米尔 / 马拉雅拉姆 / 卡纳达 / 奥里亚文 | 465 |
-| 僧伽罗 / 塔安那 / 叙利亚文 | 218 |
-| 亚美尼亚 / 格鲁吉亚 / 埃塞俄比亚文 | 683 |
-| 蒙古 / 提非纳 / 科普特 / 傈僳 / 傣哪 / 新傣仂 / 巽他文 | 592 |
-| 数学字母数字符号 | 740 |
-| 标点 / 符号 / 箭头 / 数学 / 几何等 | 3184 |
-| CJK 符号与标点 / 假名 / 注音 / 笔画等 | 1615 |
-| CJK 统一汉字（基本区） | 20992 |
-| CJK 扩展 A | 6592 |
-| CJK 扩展 B | 11143 |
-| CJK 扩展 C–I | 1750 |
-| CJK 兼容汉字 | 537 |
-| 私用区（BMP：Apple 标志 U+F8FF 及 GB 18030 / HKSCS 旧编码字符） | 118 |
-| 其他 | 740 |
-| **总计** | **56,497 码位 / 65,535 个字形** |
-
-v1.2.0 起不再收录的韩文音节只出现在维基百科的“音节表”类页面里（韩文维基中页面频率 ≤ 1），占韩文音节出现次数的 0.003%。
+PingFang SF 共 56,497 个码位、65,535 个字形，按文字分类的统计见 [docs/coverage.md](docs/coverage.md)。
 
 ## 合并来源
 
@@ -193,45 +160,7 @@ v1.2.0 起不再收录的韩文音节只出现在维基百科的“音节表”�
 
 ## 构建 / 复现
 
-v1.0 的合并（苹方 UI + SF Pro + 各补字来源）是基底，保存在 git 历史的 `ad938e1` 提交中；v1.1 的修复全部由 `build/` 中的脚本完成，可完整复现：
-
-```bash
-pip install fonttools uharfbuzz numpy brotli freetype-py   # freetype-py 仅 build/shs_select.py 需要
-sudo apt install p7zip-full opentype-sanitizer      # 7z 解包 DMG；ots-sanitize 校验
-build/fetch_sources.sh        # 下载苹方 UI(VF)、SF Pro.dmg、MiSans 全家桶、思源黑体 VF 并解包到 sources/
-build/build.sh                # 生成 "PingFang-SF Medium.ttf" 并运行全部校验
-```
-
-流程：
-
-1. `step2_sf_vf.py`：选出基底中 SF 结构的拉丁/希腊/西里尔码位，从 SF Pro 子集化（含特性闭包），缩放 UPEM 2048→1000，在 15 个目标位置实例化（opsz=17；wght 映射拟合苹方 UI 内置拉丁：100→236 … 500→540 … 900→1000；wdth 不变），再用 `varLib` 重建为目标坐标系下的可变字体。
-2. `step3_misans_vf.py`：同样方式把 9 个 MiSans 可变字体在 9 个字重位置实例化并重建（MiSans 150/200/250/330/380/520/630/680/700 ↔ 100…900）。
-3. `step4_integrate.py`：
-   - 用轮廓哈希把苹方 UI TC 的字形对应到基底字形，子集化苹方 GSUB（vert/locl/fwid/hwid/pwid/nalt）并补入缺失的 822 个竖排/地区字形（含 gvar）；
-   - 用重建结果替换 SF（1,687 个）/ MiSans（1,578 个）字形的轮廓与 gvar，并补入 SF 的 1,436 个、MiSans 的 3,399 个替代/连字/组件字形；
-   - `layout_merge.py` 把各来源的 GSUB / GPOS / GDEF（含 GDEF ItemVariationStore、MarkAttachClass、MarkGlyphSets、高棉文 FeatureVariations）合并为一套，`layout_sort.py` 按目标字形 ID 重排所有 Coverage 及并行数组；
-   - 修正 8,049 个纵向前进宽度为 0 的字形（vmtx）、把 7 个带三次曲线标志的字形转为二次曲线、由 gvar 重建 HVAR。
-4. `step5_finalize.py`：中英文名称；`name` 表 ID 0/7/8/9/10/11/12/13/14 的版权、商标、制作者、说明与许可（英文 + zh-CN + zh-TW）；命名实例的 PostScript 名；head.yMin/yMax（保持苹方原值 −232/902）。
-5. `step6_notdef_metrics.py`（v1.1.1）：从苹方 UI TC 复制其 `.notdef`（方框内一个圆环，含 gvar，笔画随字重变化、宽度随字宽 800/1000/1200 变化，HVAR/vmtx 同步）；取消 13 个空白爪哇文占位码位；TH-Hak 中 36 个按 255/256 宽度绘制的扩展 B 汉字前进宽度 996→1000；16,907 个纵向前进为 500 的导入字形改为 1000（原点 860，与苹方一致）；按实际轮廓重算 head.xMin/xMax、hhea、vhea、maxp 与 OS/2.xAvgCharWidth（行高相关的 ascender/descender/lineGap/winAscent/winDescent 不变）。
-6. `step7_shs_vf.py`（v1.2.0）：`build/data/shs_vf_glyphs.tsv` 列出的 759 个字形原位替换为思源黑体 2.005 可变字体（Adobe，glyf 格式，UPEM 1000）中同一字符、同一地区写法的字形——字形 ID、cmap、GSUB/GPOS 引用不变，字形总数不增加。思源黑体只有 ExtraLight / Heavy 两个母版（轮廓 = EL + t·(Heavy−EL)），按笔画粗细拟合得出 t 在本字体归一化坐标上两段线性：wght 100 → t = −0.063、500 → 0.519、900 → 0.985，因此每个字形只需与苹方相同的两组 gvar 数据（wght −1 与 +1），字宽轴不影响这些字形。前进宽度不变，但 5 个思源比例宽度的字形（⁇ ⁈ ⁉ 🄯 🅬）的宽度随字重变化，写入 HVAR；lsb = xMin，vmtx 按 VORG − yMax 重算。清单由 `build/shs_select.py` 生成：对每个静态且思源黑体也有的码位，在 wght 250–900 下栅格化思源的各地区写法（JAN 默认及 ZHS/ZHT/ZHH/KOR `locl`）与现有字形比较，IoU ≥ 0.9、外框偏差 ≤ 8 单位、面积误差 < 5%、且思源字形本身可变者入选（现有字形实为 TH-Hak 收录的思源黑体约 Regular 字重，按 256 单位网格重新量化过）。
-7. `step8_cleanup.py`（v1.2.0）：
-   - 取消 SF Symbols 私用区 U+100000–1042F5 的 8,329 个映射，只能经由它们到达的字形（含 GSUB 替代字形与仅作组件的字形）随后被清除；U+F8FF 及其余 BMP 私用区不变；
-   - 取消 `data/emoji_presentation_unmap.txt` 中 65 个 Emoji_Presentation=Yes 字符的映射（Unicode 17 `emoji-data.txt`），仍被其他字符引用的字形保留（例如苹方 `nalt` 中 可→🉑 等 5 个）；
-   - 合并完全相同的字形：轮廓、全部轴的 gvar、前进宽度/lsb、vmtx/VORG、HVAR、GDEF 类别与标记集均相同，且在每个 GSUB/GPOS 查找表中可互换（覆盖表、类定义、替换输入、连字组件位置、上下文规则位置、字距对/类、锚点均一致）才合并，否则跳过；cmap、组件引用与 GSUB 输出改指向保留字形；
-   - 新增 U+20C1（SF Pro `riyalsaudisign`）与 U+20C0（SF Pro 西里尔 С + 按该母版 SF Pro 下划线粗细与位置绘制的横线，按国家银行“大写 С 加下划线”的定义构造），两者与 step2 同样在 15 个母版位置生成，随字重与字宽变化；新增零宽空字形 `ignorable.zw` 映射 371 个尚未映射的默认可忽略字符（FE00–FE0F、E0100–E01EF、180B–180F、2061–2064、2066–2069、061C、E0001、E0020–E007F、115F/1160/3164/FFA0）；
-   - 由 gvar 重建 HVAR，再用 fontTools subsetter（全部脚本与特性、GSUB 闭包、组件闭包）清除所有无法到达的字形，包括 v1.0 遗留、无任何查找表引用的约 1,270 个阿拉伯文字形；
-   - 统计写入 `build_work/step8_report.json`。
-8. `step9_fill.py`（v1.2.0）：`gen_fill_specs.py` 把按频率排名的补字计划 `data/fillplan.json` 拆成每个源字体一个“部件”（`data/fill_sources.json`；`data/fill_trim.json` 记录为恰好凑满 65,535 而去掉的最低排名逐字项）。`fill_parts.py` 把每个部件子集化（含 GSUB 闭包），缩放到 UPEM 1000，可变来源在 wght 100/500/900 对应的源字重实例化后在目标归一化坐标上重建为可变字体（Apple SF 系列沿用 SF Pro 的字重对应，opsz 17；CFF2 的 SF India 三个母版联合转换为兼容的二次曲线），静态来源保持静态。`step9_fill.py` 把部件追加为新字形（轮廓、gvar、前进宽度、lsb = xMin、vmtx = 1000 / VORG − yMax），只为尚未映射的码位加 cmap，有排版规则的文字把部件的 GSUB/GPOS/GDEF 挂在该文字自己的脚本标签下；字体原有排版表作为第一个来源原样保留（含 FeatureVariations）。为使 (3,1) 格式 4 cmap 不超过 64 KB（原已 64,982 字节），按“首个映射码位”的顺序重新编号字形（字形名与所有表的内容不变），格式 4 降到约 24 KB。最后由 gvar 重建 HVAR、重算全局度量（head.yMin/yMax 仍固定为 −232/902）。
-9. `build_v121.sh`（v1.2.1）：在 v1.2.0 字体上生成另外三个版本：`step10_apple.py` 把苹果字体也有的码位换成苹果字形（不够位置时按 `data/apple_trim.json` 删去最低排名的补字），`step11_sc.py` 把 9,373 个汉字换成苹方 UI SC 的写法并改为独立字体族名。
-10. 校验：`ots-sanitize`、`validate_font.py`（fontTools 完整读写往返、gvar glyphCount、wght=100/900 静态实例化）、`validate_shaping.py`（HarfBuzz 与各源字体逐字形比对，见下）；`compare_shaping.py OLD NEW` 可对新旧两版逐字形比较轮廓、前进宽度与偏移（不依赖字形 ID）。
-
-`validate_fill.py`（v1.2.0）检查字形数恰为 65,535、U+F8FF 与 118 个 BMP 私用区映射保留、计划内码位全部映射到非空字形，并用 HarfBuzz 在 wght 100/500/900 下逐簇比对 30 个新增部件的样例在合并字体与部件字体中的轮廓、前进宽度与偏移。
-
-另外 `extract_apple_fonts.sh` 可从任意 Apple 字体 DMG 中提取 TTF/OTF；`merge_arabic_gsub.py` 是独立的小工具，把阿拉伯文排版规则**合并**（而非替换）进其他字体。
-
-### 校验结果
-
-各版本的校验结果见对应的 [发布说明](https://github.com/Juwan-Hwang/PingFang-SF/releases)。
+构建脚本在 [`build/`](build/)，步骤与环境见 [docs/build.md](docs/build.md)。
 
 ## 已知限制
 
@@ -268,12 +197,4 @@ build/build.sh                # 生成 "PingFang-SF Medium.ttf" 并运行全部�
 
 ### 来源与版权
 
-| 组成部分 | 版权声明（摘自源字体） | 许可 | 来源 |
-|---|---|---|---|
-| 苹方 UI 21.4d1e1 | © 2024-2025 Apple Inc. | Apple 专有字体 | [ACT-02/PingFangUI-VF](https://github.com/ACT-02/PingFangUI-VF)（第三方重建） |
-| SF Pro 22.0d5e4 | © 2015-2026 Apple Inc. | Apple San Francisco 字体许可协议（禁止再分发/嵌入） | [Apple Developer Fonts](https://developer.apple.com/fonts/) |
-| MiSans（9 种文字）1.000/1.100 | © 2020-2023 Beijing Xiaomi Mobile Software Co., Ltd. | 《MiSans 字体知识产权许可协议》 | [hyperos.mi.com/font](https://hyperos.mi.com/font) |
-| 思源黑体 Source Han Sans | © 2014-2021 Adobe, Reserved Font Name “Source” | SIL OFL 1.1 | [adobe-fonts/source-han-sans](https://github.com/adobe-fonts/source-han-sans) |
-| 天珩字库-黑体 TH-Hak 4.0.0 | Copyright TH-fonts（沈天珩整理；字形版权据作者说明属中易、华康、Iwata、Besta、方正） | 作者声明：非盈利学习研究用，不得收费、不得商用 | [cheonhyeong.com](http://cheonhyeong.com/Simplified/download.html) |
-
-完整的来源与版权声明见 [NOTICE.md](NOTICE.md)。
+各组成字体的版本、版权声明、许可与来源见 [NOTICE.md](NOTICE.md)。
