@@ -11,7 +11,8 @@ https://github.com/user-attachments/assets/ffc8044a-b8ae-462b-90fd-bd57496cab01
 
 v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**（与 v1.2.0 相同）、大陆字形的 **PingFang SF SC**，以及尽量改用苹果自带字体的 **PingFang SF Apple** 与 **PingFang SF Apple SC**，四者可同时安装，区别见 [怎么选](#怎么选)。
 
-> ⚠️ **仅供个人、非商业的学习研究使用。** 本仓库不提供任何开源许可，各组成字体版权归原权利人所有。详见文末 [许可与免责声明](#许可与免责声明) 和 [NOTICE.md](NOTICE.md)。
+> [!WARNING]
+> **仅供个人、非商业的学习研究使用。** 本仓库不提供任何开源许可，各组成字体版权归原权利人所有。详见文末 [许可与免责声明](#许可与免责声明) 和 [NOTICE.md](NOTICE.md)。
 
 ## 特性
 
