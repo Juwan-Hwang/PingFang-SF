@@ -9,7 +9,7 @@ https://github.com/user-attachments/assets/ffc8044a-b8ae-462b-90fd-bd57496cab01
 
 以 **苹方 UI（PingFang UI）** 可变字体为底本，拉丁/希腊/西里尔文使用 **SF Pro**，并补充 **MiSans** 的 9 种文字、Source Han Sans 等来源汉字，以及 v1.2.0 按真实使用频率补入的韩文、扩展区汉字、多种印度与少数民族文字和数学字母的个人合并字体。一个文件、两个可变轴（字重 100–900、字宽 80–120），字形数达到 TrueType 上限 65,535。
 
-v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**（与 v1.2.0 相同）、大陆字形的 **PingFang SF SC**，以及尽量改用苹果自带字体的 **PingFang SF Apple** 与 **PingFang SF Apple SC**，四者可同时安装，区别见 [版本区别](#版本区别)。
+v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**（与 v1.2.0 相同）、大陆字形的 **PingFang SF SC**，以及尽量改用苹果自带字体的 **PingFang SF Apple** 与 **PingFang SF Apple SC**，四者可同时安装，区别见 [怎么选](#怎么选)。
 
 > ⚠️ **仅供个人、非商业的学习研究使用。** 本仓库不提供任何开源许可，各组成字体版权归原权利人所有。详见文末 [许可与免责声明](#许可与免责声明) 和 [NOTICE.md](NOTICE.md)。
 
@@ -56,11 +56,22 @@ v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**（与 v1.2.0 相�
 | [`PingFang-SF-Apple-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-Apple-Medium.ttf) | PingFang SF Apple / 苹方SF Apple | 台湾 | 苹果自带字体优先 |
 | [`PingFang-SF-Apple-SC-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-Apple-SC-Medium.ttf) | PingFang SF Apple SC / 苹方SF Apple-简 | 大陆 | 苹果自带字体优先 |
 
-### 版本区别
+### 怎么选
 
-- **SC（大陆字形）**：苹方 UI 的简体与繁体共用同一套字形，只是 9,383 个码位指向不同写法（骨、角、真、着、青、黄、说、吃……）。SC 版把其中 9,373 个仍使用苹方繁体字形的汉字换成苹方 UI SC 自己的写法，同样随字重与字宽可变。这些字不再保留台湾 / 香港 / 日本的 `locl` 地区写法（字形槽位不够），因此 SC 版适合简体中文环境，繁体文本请用不带 SC 的版本。
-- **Apple（苹果字体优先）**：凡 macOS 27.2.1 自带该文字字体的，改用苹果的字形：阿拉伯文（SF Arabic）、天城 / 古吉拉特 / 古尔穆基 / 孟加拉 / 卡纳达 / 马拉雅拉姆 / 奥里亚 / 泰米尔文（SF India）、泰文（Thonburi UI）、高棉文（Khmer Sangam MN）、老挝文（Lao Sangam MN）、缅甸文（macOS 所带 Noto Sans Myanmar）、亚美尼亚 / 格鲁吉亚文（SF Armenian / SF Georgian）、韩文（Apple SD Gothic Neo）、思源黑体来源的假名与符号（冬青黑体 Hiragino Sans W4）。苹果字体没有的码位仍用原来源（阿拉伯文 107 个、老挝文 17 个、韩文 59 个、假名 / 符号 251 个）。藏文（Kailasa）和僧伽罗文（Sinhala Sangam MN）只靠 macOS 私有的 AAT 排版表，在 Windows / Linux 上会排错，因此保留原来源。
-- **Apple 版的代价**：苹果字形比原来源多约 790 个字形，为留在 65,535 以内删去了 v1.2.0 补字里排名最低的部分：255 个数学字母数字符号、科普特文（123）、新傣仂文（83）、巽他文（72）、4 个变体假名与符号，以及 244 个最罕见的扩展 B 汉字（Apple SC 版再多删 27 个），共 781 个码位（Apple SC 版 808 个）。高棉、老挝、缅甸、韩文与上述假名 / 符号在苹果那里是静态字体，所以在 Apple 版中不随字重 / 字宽变化。缅甸文按苹果原样收录，其上下伸出比苹方的行框高，行距设得较紧时会与上下行相碰，这与苹果自己的字体文件在同样行距下的表现一致。
+![四个版本对比](docs/images/editions-v121.png)
+
+| | PingFang SF | PingFang SF SC | PingFang SF Apple | PingFang SF Apple SC |
+|---|---|---|---|---|
+| 汉字写法 | 台湾 | 大陆 | 台湾 | 大陆 |
+| 台 / 港 / 日地区写法（`locl`） | 有 | 无 | 有 | 无 |
+| 阿拉伯、印度诸文字、泰文等外观 | MiSans 等 | MiSans 等 | 与苹果系统一致 | 与苹果系统一致 |
+| 韩文、假名、高棉 / 老挝 / 缅甸文随字重变化 | ✅ | ✅ | ❌ 固定粗细 | ❌ 固定粗细 |
+| 数学字母、科普特 / 巽他 / 新傣仂文 | ✅ | ✅ | ❌ | ❌ |
+| 罕见扩展 B 汉字 | 全部 | 全部 | 少 244 个 | 少 271 个 |
+| 缅甸文在紧行距下碰行 | 否 | 否 | 是 | 是 |
+| 适合 | 繁体中文 | 简体中文 | 繁体，要苹果外观 | 简体，要苹果外观 |
+
+各版本的来源与取舍详见 [v1.2.1 发布说明](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.2.1)。本文其余部分（可变轴、字符覆盖、校验结果等）以 PingFang SF 为准。
 
 ### 校验来源
 
@@ -90,7 +101,7 @@ Windows 上可用 `signtool verify /pa /v PingFang-SF-Medium.ttf` 查看签名�
 
 ```css
 body {
-  font-family: "PingFang SF", "苹方SF", "PingFang SC", sans-serif;
+  font-family: "PingFang SF SC", "PingFang SF", "PingFang SC", sans-serif;   /* 其他版本："PingFang SF Apple"、"PingFang SF Apple SC" */
   font-weight: 500;            /* 100–900 任意值 */
 }
 ```
@@ -213,7 +224,7 @@ build/build.sh                # 生成 "PingFang-SF Medium.ttf" 并运行全部�
    - 由 gvar 重建 HVAR，再用 fontTools subsetter（全部脚本与特性、GSUB 闭包、组件闭包）清除所有无法到达的字形，包括 v1.0 遗留、无任何查找表引用的约 1,270 个阿拉伯文字形；
    - 统计写入 `build_work/step8_report.json`。
 8. `step9_fill.py`（v1.2.0）：`gen_fill_specs.py` 把按频率排名的补字计划 `data/fillplan.json` 拆成每个源字体一个“部件”（`data/fill_sources.json`；`data/fill_trim.json` 记录为恰好凑满 65,535 而去掉的最低排名逐字项）。`fill_parts.py` 把每个部件子集化（含 GSUB 闭包），缩放到 UPEM 1000，可变来源在 wght 100/500/900 对应的源字重实例化后在目标归一化坐标上重建为可变字体（Apple SF 系列沿用 SF Pro 的字重对应，opsz 17；CFF2 的 SF India 三个母版联合转换为兼容的二次曲线），静态来源保持静态。`step9_fill.py` 把部件追加为新字形（轮廓、gvar、前进宽度、lsb = xMin、vmtx = 1000 / VORG − yMax），只为尚未映射的码位加 cmap，有排版规则的文字把部件的 GSUB/GPOS/GDEF 挂在该文字自己的脚本标签下；字体原有排版表作为第一个来源原样保留（含 FeatureVariations）。为使 (3,1) 格式 4 cmap 不超过 64 KB（原已 64,982 字节），按“首个映射码位”的顺序重新编号字形（字形名与所有表的内容不变），格式 4 降到约 24 KB。最后由 gvar 重建 HVAR、重算全局度量（head.yMin/yMax 仍固定为 −232/902）。
-9. `build_v121.sh`（v1.2.1）：在 v1.2.0 字体上生成另外三个版本。`step10_apple.py` 对每种文字取苹果字体也有的码位，先取消映射并清除不再可达的字形，再用 step 9 的方式把苹果字体做成部件追加（可变的苹果字体在本字体的字重坐标上重建，静态的取与苹方 Medium 粗细相当的一款），排版规则挂在该文字的脚本标签下；为留在 65,535 以内按 `data/apple_trim.json` 去掉最低排名的补字。苹果字体源文件的 SHA-256 见 `data/apple_sources.sha256`。`step11_sc.py` 把仍使用苹方 UI TC 字形的 9,373 个码位换成同一 TTC 中 SC 字体指向的字形（轮廓、gvar、前进宽度原样复制，已有的相同字形直接复用），清除不再可达的繁体字形，超出时从扩展 B 补字末尾删字，并改为独立的字体族名。
+9. `build_v121.sh`（v1.2.1）：在 v1.2.0 字体上生成另外三个版本：`step10_apple.py` 把苹果字体也有的码位换成苹果字形（不够位置时按 `data/apple_trim.json` 删去最低排名的补字），`step11_sc.py` 把 9,373 个汉字换成苹方 UI SC 的写法并改为独立字体族名。
 10. 校验：`ots-sanitize`、`validate_font.py`（fontTools 完整读写往返、gvar glyphCount、wght=100/900 静态实例化）、`validate_shaping.py`（HarfBuzz 与各源字体逐字形比对，见下）；`compare_shaping.py OLD NEW` 可对新旧两版逐字形比较轮廓、前进宽度与偏移（不依赖字形 ID）。
 
 `validate_fill.py`（v1.2.0）检查字形数恰为 65,535、U+F8FF 与 118 个 BMP 私用区映射保留、计划内码位全部映射到非空字形，并用 HarfBuzz 在 wght 100/500/900 下逐簇比对 30 个新增部件的样例在合并字体与部件字体中的轮廓、前进宽度与偏移。
@@ -257,10 +268,8 @@ build/build.sh                # 生成 "PingFang-SF Medium.ttf" 并运行全部�
 
 ### v1.2.1（2026-12-22）
 
-- 新增三个可与原版同时安装的版本：**PingFang SF SC**（大陆字形，回应 [#1](https://github.com/Juwan-Hwang/PingFang-SF/issues/1)）、**PingFang SF Apple**（苹果自带字体优先）、**PingFang SF Apple SC**。区别见 [版本区别](#版本区别)。
-- **PingFang SF**（繁体底本）与 v1.2.0 完全相同（同一文件、同一签名），只是随本版一起发布。
-- SC 版：65,319 个字形、56,497 个码位（与原版相同，无删字）；Apple 版：65,535 个字形、55,716 个码位；Apple SC 版：65,535 个字形、55,689 个码位。字体版本号 1.201，三个新文件均由作者的 YubiKey 签署 DSIG，证书与 v1.2.0 相同。
-- 构建流程新增 `build_v121.sh`、`step10_apple.py`、`step11_sc.py`、`data/apple_trim.json`、`data/apple_sources.sha256`；`fill_parts.py` 支持只保留指定的 GSUB 特性（假名的 `vert` / `vrt2`）以及缩放 / 垂直平移选项。
+- 新增可与原版同时安装的 **PingFang SF SC**（大陆字形，回应 [#1](https://github.com/Juwan-Hwang/PingFang-SF/issues/1)）、**PingFang SF Apple**（苹果自带字体优先）与 **PingFang SF Apple SC**；PingFang SF 与 v1.2.0 完全相同。详见 [发布说明](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.2.1)。
+- 构建流程新增 `build_v121.sh`、`step10_apple.py`、`step11_sc.py` 及 `data/apple_trim.json`、`data/apple_sources.sha256`。
 
 ### v1.2.0（2026-10-18）
 
