@@ -512,6 +512,8 @@ def prune(f):
 def main(inp, out, rep=None):
     report = {}
     f = TTFont(inp, recalcBBoxes=False, recalcTimestamp=False)
+    for g in f.getGlyphOrder():   # expand composites before any reorder (see step4 Target)
+        f['glyf'][g]
     work = os.environ.get('PFSF_WORK', os.path.join(HERE, '..', 'build_work'))
     n0 = len(f.getGlyphOrder())
     cm0 = dict(f.getBestCmap())

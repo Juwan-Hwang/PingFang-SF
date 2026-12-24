@@ -29,8 +29,9 @@ build/build.sh                # 生成 "PingFang-SF Medium.ttf" 并运行全部�
    - 由 gvar 重建 HVAR，再用 fontTools subsetter（全部脚本与特性、GSUB 闭包、组件闭包）清除所有无法到达的字形，包括 v1.0 遗留、无任何查找表引用的约 1,270 个阿拉伯文字形；
    - 统计写入 `build_work/step8_report.json`。
 8. `step9_fill.py`（v1.2.0）：`gen_fill_specs.py` 把按频率排名的补字计划 `data/fillplan.json` 拆成每个源字体一个“部件”（`data/fill_sources.json`；`data/fill_trim.json` 记录为恰好凑满 65,535 而去掉的最低排名逐字项）。`fill_parts.py` 把每个部件子集化（含 GSUB 闭包），缩放到 UPEM 1000，可变来源在 wght 100/500/900 对应的源字重实例化后在目标归一化坐标上重建为可变字体（Apple SF 系列沿用 SF Pro 的字重对应，opsz 17；CFF2 的 SF India 三个母版联合转换为兼容的二次曲线），静态来源保持静态。`step9_fill.py` 把部件追加为新字形（轮廓、gvar、前进宽度、lsb = xMin、vmtx = 1000 / VORG − yMax），只为尚未映射的码位加 cmap，有排版规则的文字把部件的 GSUB/GPOS/GDEF 挂在该文字自己的脚本标签下；字体原有排版表作为第一个来源原样保留（含 FeatureVariations）。为使 (3,1) 格式 4 cmap 不超过 64 KB（原已 64,982 字节），按“首个映射码位”的顺序重新编号字形（字形名与所有表的内容不变），格式 4 降到约 24 KB。最后由 gvar 重建 HVAR、重算全局度量（head.yMin/yMax 仍固定为 −232/902）。
+10. `build_v122.sh`（v1.2.2）：`step12_fix_composites.py` 在已签名的 v1.2.0 字体上修正 15 个复合字形（6 个高棉文、9 个缅甸文；step9 重新编号字形时它们还未解码，组件指向了扩展 B 汉字，正确组件见 `data/composite_fix_v122.json`，按轮廓与 v1.1.1 对应），版本号改为 1.202，再按 v1.2.1 的流程生成其余三个版本。同一问题也出现在 step10（Apple 版 286 个蒙古文复合字形）与 step11（SC 版 GSUB/GPOS/GDEF 未解码就重新编号，冒号、询、诣等指错字形）；现在 `step4_integrate.Target` 与 `step8_cleanup` 读入字体后先解码全部字形，`step11_sc.py` 先解码全部表，再改字形顺序。
 9. `build_v121.sh`（v1.2.1）：在 v1.2.0 字体上生成另外三个版本：`step10_apple.py` 把苹果字体也有的码位换成苹果字形（不够位置时按 `data/apple_trim.json` 删去最低排名的补字），`step11_sc.py` 把 9,373 个汉字换成苹方 UI SC 的写法并改为独立字体族名。
-10. 校验：`ots-sanitize`、`validate_font.py`（fontTools 完整读写往返、gvar glyphCount、wght=100/900 静态实例化）、`validate_shaping.py`（HarfBuzz 与各源字体逐字形比对，见下）；`compare_shaping.py OLD NEW` 可对新旧两版逐字形比较轮廓、前进宽度与偏移（不依赖字形 ID）。
+11. 校验：`ots-sanitize`、`validate_font.py`（fontTools 完整读写往返、gvar glyphCount、wght=100/900 静态实例化）、`validate_shaping.py`（HarfBuzz 与各源字体逐字形比对，见下）；`compare_shaping.py OLD NEW` 可对新旧两版逐字形比较轮廓、前进宽度与偏移（不依赖字形 ID）。
 
 `validate_fill.py`（v1.2.0）检查字形数恰为 65,535、U+F8FF 与 118 个 BMP 私用区映射保留、计划内码位全部映射到非空字形，并用 HarfBuzz 在 wght 100/500/900 下逐簇比对 30 个新增部件的样例在合并字体与部件字体中的轮廓、前进宽度与偏移。
 

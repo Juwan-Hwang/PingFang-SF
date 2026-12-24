@@ -1,7 +1,7 @@
-"""Step 11 (v1.2.1 / font 1.201): mainland (SC) glyph edition of a built PingFang SF font.
+"""Step 11 (v1.2.1; font version now 1.202 / v1.2.2): mainland (SC) glyph edition of a built PingFang SF font.
 
 usage: python step11_sc.py IN.ttf OUT.ttf FAMILY_EN FAMILY_ZHS FAMILY_ZHT PSFAMILY
-       (font version is set to 1.201 / v1.2.1; an empty DSIG placeholder with flags=1 is kept for signing)
+       (font version is set to 1.202 / v1.2.2; an empty DSIG placeholder with flags=1 is kept for signing)
        PFSF_PF_TTC = PingFangUI.tahoe.26.4.1.wght.wdth.ttc (ACT-02/PingFangUI-VF 21.4d1e1)
 
 All faces of PingFang UI share one glyph set; the SC face's cmap points 9,383 code points at
@@ -13,7 +13,7 @@ glyphs, the lowest-frequency code points of fill tranche 70 (Han Ext B-J, data/f
 are removed from the end, one glyph each. Families are renamed so the SC edition installs
 beside the TC one. Taiwan/HK/JA locl forms of the swapped characters are not kept (no room).
 """
-import json, os, sys, time
+import json, os, re, sys, time
 from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,14 +52,14 @@ def rename(f, fam_en, fam_zhs, fam_zht, psfam):
             r.string = n
 
 
-VERSION = '1.201'
+VERSION = '1.202'
 
 
 def set_version(f):
     f['head'].fontRevision = float(VERSION)
     for r in f['name'].names:
         s = r.toUnicode()
-        n = s.replace('1.200', VERSION).replace('v1.2.0', 'v1.2.1')
+        n = re.sub(r'1\.20\d', VERSION, s); n = re.sub(r'v1\.2\.\d', 'v1.2.2', n)
         if n != s:
             r.string = n
     if 'DSIG' not in f:
@@ -94,6 +94,9 @@ def main(inp, outp, fam_en, fam_zhs, fam_zht, psfam):
     f.save(tmp)
 
     target = Target(tmp)
+    for tag in target.f.keys():   # decompile everything now: the glyph order changes below
+        if tag != 'GlyphOrder':
+            target.f[tag]
     th = target.hashes()
     new_for, reused, added = {}, 0, 0
     comps = 0
@@ -136,6 +139,7 @@ def main(inp, outp, fam_en, fam_zhs, fam_zht, psfam):
     target.glyf.glyphOrder = target.go
     for g in target.changed:
         target.glyf[g].recalcBounds(target.glyf)
+    del f['HVAR']            # rebuilt below; the decoded copy has no entries for the added glyphs
     if dropped:
         unmap(f, dropped)
         for c in dropped:
@@ -153,7 +157,7 @@ def main(inp, outp, fam_en, fam_zhs, fam_zht, psfam):
     f.setGlyphOrder(order)
     f['glyf'].glyphOrder = order
     assert len(order) <= LIMIT, len(order)
-    del f['HVAR']; add_HVAR(f)
+    add_HVAR(f)
     recalc_metrics(f)
     set_version(f)
     rename(f, fam_en, fam_zhs, fam_zht, psfam)

@@ -9,7 +9,7 @@ https://github.com/user-attachments/assets/ffc8044a-b8ae-462b-90fd-bd57496cab01
 
 以 **苹方 UI（PingFang UI）** 可变字体为底本，拉丁/希腊/西里尔文使用 **SF Pro**，并补充 **MiSans** 的 9 种文字、Source Han Sans 等来源汉字，以及 v1.2.0 按真实使用频率补入的韩文、扩展区汉字、多种印度与少数民族文字和数学字母的个人合并字体。一个文件、两个可变轴（字重 100–900、字宽 80–120），字形数达到 TrueType 上限 65,535。
 
-v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**（与 v1.2.0 相同）、大陆字形的 **PingFang SF SC**，以及尽量改用苹果自带字体的 **PingFang SF Apple** 与 **PingFang SF Apple SC**，四者可同时安装，区别见 [怎么选](#怎么选)。
+v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**、大陆字形的 **PingFang SF SC**，以及尽量改用苹果自带字体的 **PingFang SF Apple** 与 **PingFang SF Apple SC**，四者可同时安装，区别见 [怎么选](#怎么选)。
 
 > [!WARNING]
 > **仅供个人、非商业的学习研究使用。** 本仓库不提供任何开源许可，各组成字体版权归原权利人所有。详见文末 [许可与免责声明](#许可与免责声明) 和 [NOTICE.md](NOTICE.md)。
@@ -45,14 +45,14 @@ v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**（与 v1.2.0 相�
 
 ## 下载
 
-当前版本 **v1.2.1**，四个文件（每个约 62–64 MB，与仓库根目录的同名 TTF 相同），也可到 [Releases](https://github.com/Juwan-Hwang/PingFang-SF/releases/latest) 查看说明与 SHA-256：
+当前版本 **v1.2.2**，四个文件（每个约 62–64 MB，与仓库根目录的同名 TTF 相同），也可到 [Releases](https://github.com/Juwan-Hwang/PingFang-SF/releases/latest) 查看说明与 SHA-256：
 
 | 文件 | 字体名 | 汉字写法 | 其他文字 |
 |---|---|---|---|
-| [`PingFang-SF-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-Medium.ttf) | PingFang SF / 苹方SF / 蘋方SF | 台湾（繁体底本） | 现有来源（MiSans、Pretendard 等） |
-| [`PingFang-SF-SC-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-SC-Medium.ttf) | PingFang SF SC / 苹方SF-简 / 蘋方SF-簡 | 大陆 | 同上 |
-| [`PingFang-SF-Apple-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-Apple-Medium.ttf) | PingFang SF Apple / 苹方SF Apple | 台湾 | 苹果自带字体优先 |
-| [`PingFang-SF-Apple-SC-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.1/PingFang-SF-Apple-SC-Medium.ttf) | PingFang SF Apple SC / 苹方SF Apple-简 | 大陆 | 苹果自带字体优先 |
+| [`PingFang-SF-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.2/PingFang-SF-Medium.ttf) | PingFang SF / 苹方SF / 蘋方SF | 台湾（繁体底本） | 现有来源（MiSans、Pretendard 等） |
+| [`PingFang-SF-SC-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.2/PingFang-SF-SC-Medium.ttf) | PingFang SF SC / 苹方SF-简 / 蘋方SF-簡 | 大陆 | 同上 |
+| [`PingFang-SF-Apple-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.2/PingFang-SF-Apple-Medium.ttf) | PingFang SF Apple / 苹方SF Apple | 台湾 | 苹果自带字体优先 |
+| [`PingFang-SF-Apple-SC-Medium.ttf`](https://github.com/Juwan-Hwang/PingFang-SF/releases/download/v1.2.2/PingFang-SF-Apple-SC-Medium.ttf) | PingFang SF Apple SC / 苹方SF Apple-简 | 大陆 | 苹果自带字体优先 |
 
 ### 怎么选
 
@@ -69,7 +69,7 @@ v1.2.1 起提供四个版本：繁体底本的 **PingFang SF**（与 v1.2.0 相�
 | 缅甸文在紧行距下碰行 | 否 | 否 | 是 | 是 |
 | 适合 | 繁体中文 | 简体中文 | 繁体，要苹果外观 | 简体，要苹果外观 |
 
-各版本的来源与取舍详见 [v1.2.1 发布说明](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.2.1)。本文其余部分（可变轴、字符覆盖等）以 PingFang SF 为准。
+各版本的来源与取舍详见 [v1.2.1 发布说明](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.2.1)，v1.2.2 的修复见 [v1.2.2 发布说明](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.2.2)。本文其余部分（可变轴、字符覆盖等）以 PingFang SF 为准。
 
 ### 校验来源
 
@@ -180,6 +180,7 @@ PingFang SF 共 56,497 个码位、65,535 个字形，按文字分类的统计�
 
 每个版本的详细改动、校验结果与已知限制见 [Releases](https://github.com/Juwan-Hwang/PingFang-SF/releases)。
 
+- [v1.2.2](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.2.2)（2026-12-25）：修复四个版本中指错字形的排版规则与复合字形（SC 版冒号、询/诣等，Apple 版蒙古文，PingFang SF 的 15 个高棉文与缅甸文字形）。
 - [v1.2.1](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.2.1)（2026-12-22）：新增 SC、Apple、Apple SC 三个版本。
 - [v1.2.0](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.2.0)（2026-10-18）：补满 65,535 个字形，删除 SF Symbols，思源黑体部分可变。
 - [v1.1.1](https://github.com/Juwan-Hwang/PingFang-SF/releases/tag/v1.1.1)（2026-10-16）：真正的缺字方框，度量修正，完整版权信息。

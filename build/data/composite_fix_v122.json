@@ -1,0 +1,95 @@
+{
+ "note": "v1.2.0 composite -> [[wrong component, correct component]]; correct component = v1.1.1 component matched by decomposed outline",
+ "fix": {
+  "uni17BE": [
+   [
+    "u20AEC",
+    "uni17B8"
+   ]
+  ],
+  "glyph59727": [
+   [
+    "u24A23",
+    "glyph59731"
+   ]
+  ],
+  "glyph59759": [
+   [
+    "u20B4B",
+    "uni17CD"
+   ]
+  ],
+  "glyph59761": [
+   [
+    "u20B20",
+    "uni17C6"
+   ]
+  ],
+  "glyph59762": [
+   [
+    "u20B56",
+    "uni17CE"
+   ]
+  ],
+  "glyph59766": [
+   [
+    "u24A94",
+    "glyph59767"
+   ]
+  ],
+  "glyph59883": [
+   [
+    "u24B78",
+    "glyph59823"
+   ]
+  ],
+  "glyph59884": [
+   [
+    "u24B84",
+    "glyph59826"
+   ]
+  ],
+  "glyph59885": [
+   [
+    "u24B91",
+    "glyph59829"
+   ]
+  ],
+  "glyph59886": [
+   [
+    "u24B9E",
+    "glyph59833"
+   ]
+  ],
+  "glyph59887": [
+   [
+    "u24B9F",
+    "glyph59834"
+   ]
+  ],
+  "glyph59888": [
+   [
+    "u24BA0",
+    "glyph59835"
+   ]
+  ],
+  "glyph59889": [
+   [
+    "u24BA5",
+    "glyph59836"
+   ]
+  ],
+  "glyph59890": [
+   [
+    "u24BCA",
+    "glyph59843"
+   ]
+  ],
+  "glyph59891": [
+   [
+    "u24BD4",
+    "glyph59845"
+   ]
+  ]
+ }
+}

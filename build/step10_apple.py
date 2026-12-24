@@ -1,4 +1,4 @@
-"""Step 10 (v1.2.1 / font 1.201, PingFang SF Apple edition): use Apple's own fonts (macOS 27.2.1) wherever Apple has one.
+"""Step 10 (v1.2.1, font version now 1.202 / v1.2.2; PingFang SF Apple edition): use Apple's own fonts (macOS 27.2.1) wherever Apple has one.
 
 usage: python step10_apple.py IN.ttf OUT.ttf [WORKDIR]
        PFSF_APPLE_SRC = directory holding the Apple fonts listed in data/apple_sources.sha256
@@ -13,13 +13,14 @@ variable on the target's wght axis; the static families (Khmer/Lao Sangam,
 Noto Sans Myanmar, Apple SD Gothic Neo, Hiragino Sans) are not point-compatible across
 weights, so one face matching PingFang Medium is used and those scripts are static.
 """
+import re
 import json, os, sys, time
 from fontTools.ttLib import TTFont
 from fontTools import unicodedata as ud
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-VERSION = '1.201'
+VERSION = '1.202'
 LIMIT = 65535
 T0 = time.time()
 
@@ -211,8 +212,11 @@ def main(inp, outp, work=None):
     f['OS/2'].recalcUnicodeRanges(f)
     recalc_metrics(f)
     set_names(f)
-    if 'DSIG' in f:
-        f['DSIG'].usFlag = 1
+    if 'DSIG' not in f:      # empty placeholder for signing (prune drops it)
+        from fontTools.ttLib import newTable
+        d = newTable('DSIG'); d.ulVersion = 1; d.usNumSigs = 0; d.signatureRecords = []
+        f['DSIG'] = d
+    f['DSIG'].usFlag = 1
     report['glyphs_out'] = len(target.go)
     report['codepoints_out'] = len(target.cmap)
     report['codepoints_in'] = len(cm0)
@@ -241,9 +245,9 @@ def set_names(f):
     for n in list(f['name'].names):
         s = n.toUnicode()
         if n.nameID == 3:
-            n.string = s.replace(';1.200;', ';%s;' % VERSION)
+            n.string = re.sub(r';1\.20\d;', ';%s;' % VERSION, s)
         elif n.nameID == 5:
-            n.string = ('Version %s; PingFang SF Apple v1.2.1, merged from PingFang UI 21.4d1e1, SF Pro, Apple fonts of macOS 27.2.1 '
+            n.string = ('Version %s; PingFang SF Apple v1.2.2, merged from PingFang UI 21.4d1e1, SF Pro, Apple fonts of macOS 27.2.1 '
                         '(%s), MiSans, Source Han Sans, TH-Hak, Pretendard, Plangothic, New York, SF Mono, Kefa, Apple Symbols, '
                         'Segoe UI Symbol, STIX Two, Noto' % (VERSION, APPLE_LIST_EN))
         elif n.nameID == 0 and n.platformID == 3 and n.langID in COPY and 'v1.2.1' not in s:

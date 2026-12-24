@@ -43,6 +43,11 @@ class Target:
         self.go = list(f.getGlyphOrder())
         self.names = set(self.go)
         self.glyf, self.hmtx, self.vmtx = f['glyf'], f['hmtx'], f['vmtx']
+        # expand every glyph now: a composite left compact resolves its component IDs against
+        # whatever glyph order is current when it is first touched, so a later reorder would
+        # silently point it at the wrong glyphs
+        for g in self.go:
+            self.glyf[g]
         gv = f['gvar']
         v = {}
         bad = []
